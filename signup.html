@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – AI Content Generator</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(rgba(15,23,42,0.6), rgba(15,23,42,0.6)),
+      url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+      background-size: cover; background-position: center;
+    }
+    .container {
+      background: rgba(255,255,255,0.95); padding: 40px 30px; width: 100%; max-width: 420px;
+      border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); text-align: center;
+    }
+    h1 { margin-bottom: 20px; color: #0f172a; }
+    input {
+      width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 10px;
+      border: 1px solid #cbd5e1; font-size: 15px;
+    }
+    .btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 16px; background: linear-gradient(135deg,#2563eb,#1e40af); color: #fff;
+    }
+    .link { margin-top: 15px; font-size: 14px; }
+    .link a { color: #2563eb; text-decoration: none; }
+    .error { color: red; margin-top: 10px; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Create Account</h1>
+
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button class="btn" onclick="signup()">Sign Up</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <script>
+    async function signup() {
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("error");
+
+      errorDiv.textContent = "";
+
+      if (username === "" || email === "" || password === "") {
+        errorDiv.textContent = "All fields are required";
+        return;
+      }
+
+      if (!email.includes("@")) {
+        errorDiv.textContent = "Invalid email address";
+        return;
+      }
+
+      if (password.length < 4) {
+        errorDiv.textContent = "Password must be at least 4 characters";
+        return;
+      }
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: username,
+            email: email,
+            password: password
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          errorDiv.textContent = data.detail;
+          return;
+        }
+
+        alert("Account created successfully");
+        window.location.href = "login.html";
+
+      } catch (err) {
+        errorDiv.textContent = "Server not reachable";
+      }
+    }
+  </script>
+</body>
+</html>

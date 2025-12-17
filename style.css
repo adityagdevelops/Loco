@@ -1,0 +1,80 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1a002b, #3a0066);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn, .btn-primary {
+    background: #ff2bd6;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 80vh;
+}
+
+.hero-image img {
+    width: 400px;
+    animation: float 4s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* Chat */
+.chat-container {
+    width: 400px;
+    margin: 50px auto;
+    background: #220033;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.chat-box {
+    height: 300px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.user {
+    text-align: right;
+    margin: 5px;
+    color: #ff2bd6;
+}
+
+.bot {
+    text-align: left;
+    margin: 5px;
+    color: #00ffd5;
+}
+
+.input-area {
+    display: flex;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+}
